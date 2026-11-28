@@ -29,27 +29,25 @@ public class JwtTokenGeneratorFilter extends OncePerRequestFilter {
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain filterChain) throws ServletException, IOException {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication != null) {
-            Environment environment = getEnvironment();
-            if (environment != null) {
-                String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
-                SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
-                String jwt = Jwts.builder()
-                        .issuer("SpringSecurityDemo")
-                        .subject("JWT Token")
-                        .claim("username", authentication.getName())
-                        .claim("authorities", authentication.getAuthorities()
-                                .stream()
-                                .map(GrantedAuthority::getAuthority)
-                                .collect(Collectors.joining(","))
-                        )
-                        .issuedAt(new Date())
-                        .expiration(new Date((new Date()).getTime() + 30000000))
-                        .signWith(secretKey)
-                        .compact();
-                response.setHeader(HttpHeaders.AUTHORIZATION, jwt);
-            }
-        }
+
+        Environment environment = getEnvironment();
+        String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
+
+        SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
+
+        String jwt = Jwts.builder()
+                .issuer("SpringSecurityDemo")
+                .subject("JWT Token")
+                .claim("username", authentication.getName())
+                .claim("authorities", authentication.getAuthorities()
+                        .stream()
+                        .map(GrantedAuthority::getAuthority)
+                        .collect(Collectors.joining(","))
+                ).issuedAt(new Date())
+                .expiration(new Date((new Date()).getTime() + 30000000))
+                .signWith(secretKey)
+                .compact();
+        response.setHeader(HttpHeaders.AUTHORIZATION, jwt);
 
         filterChain.doFilter(request, response);
     }

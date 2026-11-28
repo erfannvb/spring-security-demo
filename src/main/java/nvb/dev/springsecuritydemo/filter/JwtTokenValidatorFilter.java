@@ -33,25 +33,23 @@ public class JwtTokenValidatorFilter extends OncePerRequestFilter {
         String jwtToken = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (jwtToken != null) {
             Environment environment = getEnvironment();
-            if (environment != null) {
-                String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
-                SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
-                if (secretKey != null) {
-                    Claims claims = Jwts.parser()
-                            .verifyWith(secretKey)
-                            .build()
-                            .parseSignedClaims(jwtToken)
-                            .getPayload();
 
-                    String username = String.valueOf(claims.get("username"));
-                    String authorities = String.valueOf(claims.get("authorities"));
-                    Authentication authentication = new UsernamePasswordAuthenticationToken(username,
-                            null,
-                            AuthorityUtils.commaSeparatedStringToAuthorityList(authorities));
+            String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
+            SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
 
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                }
-            }
+            Claims claims = Jwts.parser()
+                    .verifyWith(secretKey)
+                    .build()
+                    .parseSignedClaims(jwtToken)
+                    .getPayload();
+
+            String username = String.valueOf(claims.get("username"));
+            String authorities = String.valueOf(claims.get("authorities"));
+            Authentication authentication = new UsernamePasswordAuthenticationToken(username,
+                    null,
+                    AuthorityUtils.commaSeparatedStringToAuthorityList(authorities));
+
+            SecurityContextHolder.getContext().setAuthentication(authentication);
         }
 
         filterChain.doFilter(request, response);
