@@ -34,7 +34,7 @@ public class JwtTokenValidatorFilter extends OncePerRequestFilter {
         if (jwtToken != null) {
             Environment environment = getEnvironment();
 
-            String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
+            String key = environment.getProperty(AppConstants.JWT_SECRET_KEY, AppConstants.JWT_SECRET_DEFAULT_VALUE);
             SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
 
             Claims claims = Jwts.parser()

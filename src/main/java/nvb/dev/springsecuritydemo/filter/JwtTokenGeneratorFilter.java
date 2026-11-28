@@ -31,7 +31,7 @@ public class JwtTokenGeneratorFilter extends OncePerRequestFilter {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         Environment environment = getEnvironment();
-        String key = environment.getProperty(AppConstants.JWT_TOKEN_KEY, AppConstants.JWT_TOKEN_DEFAULT_VALUE);
+        String key = environment.getProperty(AppConstants.JWT_SECRET_KEY, AppConstants.JWT_SECRET_DEFAULT_VALUE);
 
         SecretKey secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
 
