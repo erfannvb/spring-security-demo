@@ -236,3 +236,8 @@ INSERT INTO authorities(user_id, name)
 VALUES (1, 'ROLE_USER');
 INSERT INTO authorities(user_id, name)
 VALUES (1, 'ROLE_ADMIN');
+
+INSERT INTO authorities(user_id, name)
+VALUES (5, 'ROLE_USER');
+INSERT INTO authorities(user_id, name)
+VALUES (5, 'ROLE_ADMIN');
