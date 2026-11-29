@@ -43,8 +43,8 @@ public class JwtTokenGeneratorFilter extends OncePerRequestFilter {
                         .stream()
                         .map(GrantedAuthority::getAuthority)
                         .collect(Collectors.joining(","))
-                ).issuedAt(new Date())
-                .expiration(new Date((new Date()).getTime() + 30000000))
+                ).issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + 30000000))
                 .signWith(secretKey)
                 .compact();
         response.setHeader(HttpHeaders.AUTHORIZATION, jwt);
