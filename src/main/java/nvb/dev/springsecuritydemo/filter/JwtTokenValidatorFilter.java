@@ -57,6 +57,6 @@ public class JwtTokenValidatorFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        return request.getServletPath().equals("/api/v1/user");
+        return request.getServletPath().equals("/api/v1/user/info");
     }
 }

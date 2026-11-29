@@ -54,6 +54,6 @@ public class JwtTokenGeneratorFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(@NonNull HttpServletRequest request) throws ServletException {
-        return !request.getServletPath().equals("/api/v1/user");
+        return !request.getServletPath().equals("/api/v1/user/info");
     }
 }
