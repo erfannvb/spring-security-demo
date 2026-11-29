@@ -25,9 +25,9 @@ import java.util.Collections;
 @Profile(value = "!prod")
 public class SecurityConfig {
 
-    private static final String[] NON_SECURED_PATHS = new String[]{"/notices", "/contact", "/error", "/api/v1/user/**"};
+    private static final String[] NON_SECURED_PATHS = new String[]{"/notices", "/contact", "/error", "/api/v1/user/register"};
     //    private static final String[] SECURED_PATHS = new String[]{"/myAccount", "/myBalance", "/myCard", "/myLoan"};
-    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/**"};
+    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/register"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -55,7 +55,7 @@ public class SecurityConfig {
                 .requestMatchers("/myBalance").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/myLoans").hasRole("USER")
                 .requestMatchers("/myCards").hasRole("USER")
-                .requestMatchers("/api/v1/user/**").authenticated()
+                .requestMatchers("/api/v1/user/info").authenticated()
                 .requestMatchers(NON_SECURED_PATHS).permitAll());
 
         http.formLogin(Customizer.withDefaults());
