@@ -20,5 +20,6 @@ public class LoggingFilter implements Filter {
                     authentication.getName(),
                     authentication.getAuthorities());
         }
+        chain.doFilter(request, response);
     }
 }
