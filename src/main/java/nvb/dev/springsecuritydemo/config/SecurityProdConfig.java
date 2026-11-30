@@ -25,9 +25,10 @@ import java.util.Collections;
 @Profile(value = "prod")
 public class SecurityProdConfig {
 
-    private static final String[] NON_SECURED_PATHS = new String[]{"/notices", "/contact", "/error", "/api/v1/user/**"};
+    private static final String[] NON_SECURED_PATHS = new String[]{"/notices", "/contact", "/error",
+            "/api/v1/user/register", "/api/v1/user/login"};
     //    private static final String[] SECURED_PATHS = new String[]{"/myAccount", "/myBalance", "/myCard", "/myLoan"};
-    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/**"};
+    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/register", "/api/v1/user/login"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
