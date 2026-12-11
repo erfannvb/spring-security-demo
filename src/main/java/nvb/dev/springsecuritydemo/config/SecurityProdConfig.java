@@ -2,7 +2,7 @@ package nvb.dev.springsecuritydemo.config;
 
 import nvb.dev.springsecuritydemo.exception.CustomAccessDeniedHandler;
 import nvb.dev.springsecuritydemo.exception.CustomBasicAuthenticationEntryPoint;
-import nvb.dev.springsecuritydemo.filter.*;
+import nvb.dev.springsecuritydemo.filter.CsrfCookieFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -48,10 +48,6 @@ public class SecurityProdConfig {
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()));
 
         http.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
-        http.addFilterBefore(new RequestValidationFilter(), BasicAuthenticationFilter.class);
-        http.addFilterAfter(new LoggingFilter(), BasicAuthenticationFilter.class);
-        http.addFilterAfter(new JwtTokenGeneratorFilter(), BasicAuthenticationFilter.class);
-        http.addFilterBefore(new JwtTokenValidatorFilter(), BasicAuthenticationFilter.class);
 
         http.authorizeHttpRequests((requests) -> requests
                 .requestMatchers("/myAccount").hasRole("USER")
