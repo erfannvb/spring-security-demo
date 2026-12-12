@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface BalanceService {
 
-    List<AccountTransactionsEntity> getByCustomerIdOrderByTransactionDtDesc(long id);
+    List<AccountTransactionsEntity> getBalanceByUsername(String username);
 
 }

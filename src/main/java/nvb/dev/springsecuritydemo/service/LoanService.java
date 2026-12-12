@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface LoanService {
 
-    List<LoansEntity> getByCustomerIdOrderByStartDtDesc(long customerId);
+    List<LoansEntity> getLoansByUsername(String username);
 
 }

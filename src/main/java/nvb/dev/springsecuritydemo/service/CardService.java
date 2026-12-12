@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface CardService {
 
-    List<CardsEntity> getByCustomerId(long id);
+    List<CardsEntity> getCardsByUsername(String username);
 
 }

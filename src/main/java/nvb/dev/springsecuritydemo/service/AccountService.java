@@ -4,6 +4,6 @@ import nvb.dev.springsecuritydemo.model.AccountsEntity;
 
 public interface AccountService {
 
-    AccountsEntity getByCustomerId(long id);
+    AccountsEntity getAccountsByUsername(String username);
 
 }

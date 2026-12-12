@@ -14,9 +14,9 @@ public class BalanceController {
     private final BalanceService balanceService;
 
     @GetMapping(path = "/myBalance")
-    public ResponseEntity<?> getBalanceDetails(@RequestParam long id) {
+    public ResponseEntity<?> getBalanceDetails(@RequestParam String username) {
         return ResponseEntity
-                .ok(balanceService.getByCustomerIdOrderByTransactionDtDesc(id));
+                .ok(balanceService.getBalanceByUsername(username));
     }
 
 }

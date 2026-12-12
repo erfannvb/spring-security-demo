@@ -14,9 +14,9 @@ public class CardController {
     private final CardService cardService;
 
     @GetMapping(path = "/myCards")
-    public ResponseEntity<?> getCardDetails(@RequestParam long id) {
+    public ResponseEntity<?> getCardDetails(@RequestParam String username) {
         return ResponseEntity
-                .ok(cardService.getByCustomerId(id));
+                .ok(cardService.getCardsByUsername(username));
     }
 
 }

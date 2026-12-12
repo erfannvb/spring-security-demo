@@ -14,9 +14,9 @@ public class LoanController {
     private final LoanService loanService;
 
     @GetMapping(path = "/myLoans")
-    public ResponseEntity<?> getLoanDetails(@RequestParam long id) {
+    public ResponseEntity<?> getLoanDetails(@RequestParam String username) {
         return ResponseEntity
-                .ok(loanService.getByCustomerIdOrderByStartDtDesc(id));
+                .ok(loanService.getLoansByUsername(username));
     }
 
 }

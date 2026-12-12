@@ -14,9 +14,9 @@ public class AccountController {
     private final AccountService accountService;
 
     @GetMapping(path = "/myAccount")
-    public ResponseEntity<?> getAccountDetails(@RequestParam long id) {
+    public ResponseEntity<?> getAccountDetails(@RequestParam String username) {
         return ResponseEntity
-                .ok(accountService.getByCustomerId(id));
+                .ok(accountService.getAccountsByUsername(username));
     }
 
 }
