@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
@@ -22,12 +23,15 @@ import java.util.Collections;
 public class SecurityConfig {
 
     private static final String[] NON_SECURED_PATHS = new String[]{"/notices", "/contact", "/error",
-            "/api/v1/user/register", "/api/v1/user/login"};
+            "/api/v1/user/register"};
     //    private static final String[] SECURED_PATHS = new String[]{"/myAccount", "/myBalance", "/myCard", "/myLoan"};
-    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/register", "/api/v1/user/login"};
+    private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/register"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
+        jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(new KeycloakRoleConverter());
+
         CsrfTokenRequestAttributeHandler csrfTokenRequestAttributeHandler = new CsrfTokenRequestAttributeHandler();
 
         http.cors(corsConfig -> corsConfig.configurationSource(corsConfigurationSource()));
@@ -50,6 +54,9 @@ public class SecurityConfig {
                 .requestMatchers("/myCards").hasRole("USER")
                 .requestMatchers("/api/v1/user/info").authenticated()
                 .requestMatchers(NON_SECURED_PATHS).permitAll());
+
+        http.oauth2ResourceServer(oauth2 -> oauth2.jwt(
+                jwtConfig -> jwtConfig.jwtAuthenticationConverter(jwtAuthenticationConverter)));
 
         http.exceptionHandling(ehc ->
                 ehc.accessDeniedHandler(new CustomAccessDeniedHandler()));
