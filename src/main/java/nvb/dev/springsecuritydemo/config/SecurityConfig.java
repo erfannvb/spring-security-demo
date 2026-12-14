@@ -2,7 +2,6 @@ package nvb.dev.springsecuritydemo.config;
 
 import nvb.dev.springsecuritydemo.exception.CustomAccessDeniedHandler;
 import nvb.dev.springsecuritydemo.filter.CsrfCookieFilter;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -27,15 +26,6 @@ public class SecurityConfig {
             "/api/v1/user/register"};
     //    private static final String[] SECURED_PATHS = new String[]{"/myAccount", "/myBalance", "/myCard", "/myLoan"};
     private static final String[] CSRF_IGNORING_URLS = new String[]{"/contact", "/api/v1/user/register"};
-
-    @Value(value = "${spring.security.oauth2.resourceserver.opaquetoken.introspection-uri}")
-    private String introspectionUri;
-
-    @Value(value = "${spring.security.oauth2.resourceserver.opaquetoken.client-id}")
-    private String clientId;
-
-    @Value(value = "${spring.security.oauth2.resourceserver.opaquetoken.client-secret}")
-    private String clientSecret;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -65,14 +55,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/user/info").authenticated()
                 .requestMatchers(NON_SECURED_PATHS).permitAll());
 
-        /*http.oauth2ResourceServer(oauth2 -> oauth2.jwt(
-                jwtConfig -> jwtConfig.jwtAuthenticationConverter(jwtAuthenticationConverter)));*/
-
-        http.oauth2ResourceServer(oauth2 -> oauth2.opaqueToken(
-                opaqueConfig -> opaqueConfig.authenticationConverter(new KeycloakOpaqueRoleConverter())
-                        .introspectionUri(introspectionUri)
-                        .introspectionClientCredentials(clientId, clientSecret)
-        ));
+        http.oauth2ResourceServer(oauth2 -> oauth2.jwt(
+                jwtConfig -> jwtConfig.jwtAuthenticationConverter(jwtAuthenticationConverter)));
 
         http.exceptionHandling(ehc ->
                 ehc.accessDeniedHandler(new CustomAccessDeniedHandler()));
